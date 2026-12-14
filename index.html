@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="漫探心声：在故事与相遇之间，探索内心的旷野。" />
+    <title>漫探心声 · 一场关于感受与连接的漫游</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="漫探心声首页" data-nav="upcoming">
+          <span class="wordmark-seal">漫</span>
+          <span>漫探心声</span>
+        </a>
+        <nav class="desktop-nav" aria-label="主导航">
+          <button class="nav-link active" data-nav="upcoming">活动预约</button>
+          <button class="nav-link" data-nav="past">往期回顾</button>
+          <button class="nav-link" data-nav="bookings">我的预约 <span class="nav-count" id="nav-count"></span></button>
+        </nav>
+        <span class="topbar-note">慢下来，听见心里的声音</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="overline"><span class="overline-mark">✳</span> A JOURNEY INWARD</p>
+            <h1>漫探<span>心声</span></h1>
+            <p class="hero-subtitle">在故事与相遇之间，探索内心的旷野。</p>
+            <p class="hero-note">一场关于感受、表达与连接的漫游</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun-disc"></div>
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+            <span class="art-caption">STAY CURIOUS<br />STAY A LITTLE</span>
+            <span class="art-stamp">VOL.<br /><b>08</b></span>
+          </div>
+          <span class="hero-index">与每一个愿意停下来的地方相遇</span>
+        </section>
+
+        <section class="content-section" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" id="section-eyebrow">THE NEXT CHAPTER</p>
+              <h2 id="section-title">即将开启</h2>
+            </div>
+            <p class="section-aside" id="section-aside"></p>
+          </div>
+          <div class="intro-note" id="intro-note">
+            <span>✦</span> 八期主题已公布，活动日期与预约名额确认后开放报名。
+          </div>
+          <div class="event-grid" id="event-list"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-symbol">☼</span>
+            <h3 id="empty-title">新的相遇正在路上</h3>
+            <p id="empty-copy">暂时没有开放预约的活动，欢迎稍后再来。</p>
+            <button class="button button-dark" id="empty-action" hidden>去看看活动 <span>→</span></button>
+          </div>
+          <p class="archive-note" id="archive-note" hidden>每一次相遇，都成为继续向前的微光。</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="footer-mark">漫</span>
+        <span>让心声有处安放，让相遇自然发生。</span>
+        <span class="footer-right">漫探心声 · 系列活动</span>
+      </footer>
+    </div>
+
+    <nav class="mobile-nav" aria-label="底部导航">
+      <button class="mobile-nav-link active" data-nav="upcoming"><span>◉</span>活动预约</button>
+      <button class="mobile-nav-link" data-nav="past"><span>⌁</span>往期回顾</button>
+      <button class="mobile-nav-link" data-nav="bookings"><span>♧</span>我的预约<i class="mobile-count" id="mobile-count" hidden></i></button>
+    </nav>
+
+    <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-handle"></div>
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">SAVE YOUR SEAT</p>
+          <h2 id="dialog-title">预约一场漫游</h2>
+        </div>
+        <button class="icon-button" id="close-dialog" aria-label="关闭预约窗口">×</button>
+      </div>
+      <div class="selected-event" id="selected-event"></div>
+      <form id="booking-form">
+        <label for="guest-name">你的称呼</label>
+        <input id="guest-name" name="name" type="text" autocomplete="name" maxlength="20" placeholder="怎么称呼你？" required />
+        <label for="guest-phone">手机号码</label>
+        <input id="guest-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" pattern="1[0-9]{10}" placeholder="用于活动通知" required />
+        <p class="privacy-note">◈ 联系方式仅用于本场活动通知</p>
+        <button class="button button-dark submit-button" type="submit">确认预约 <span>→</span></button>
+      </form>
+      <p class="dialog-disclaimer">演示原型 · 预约信息仅保存在当前浏览器</p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
